@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ავტორიზაცია და რეგისტრაცია - საბა მჭედლიშვილის პორტფოლიო">
+    <title>ავტორიზაცია / რეგისტრაცია | საბა მჭედლიშვილი</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- საიტის მთავარი ჰედერი და ნავიგაცია -->
+    <header id="header">
+        <div class="header-top">
+            <div class="header-titles">
+                <h1><a href="index.html" class="brand-link">საბა მჭედლიშვილი</a></h1>
+                <p class="subtitle"><strong>დამწყები ვებ-დეველოპერი (16 წლის) | Frontend ენთუზიასტი</strong></p>
+            </div>
+
+            <div class="header-controls">
+                <button id="theme-toggle" class="theme-toggle-btn" type="button"
+                    aria-label="თემის შეცვლა (Light / Dark)" title="თემის შეცვლა">
+                    <span class="theme-icon sun-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                    <span class="theme-icon moon-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <button class="burger-btn" id="burger-btn" type="button" aria-label="ნავიგაციის მენიუს გახსნა"
+                    aria-expanded="false" aria-controls="main-nav">
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <nav id="main-nav" aria-label="მთავარი ნავიგაცია">
+            <ul>
+                <li><a href="index.html">ჩემ შესახებ</a></li>
+                <li><a href="skills.html">უნარები</a></li>
+                <li><a href="projects.html">პროექტები</a></li>
+                <li><a href="goals.html">სასწავლო მიზნები</a></li>
+                <li><a href="users.html">მომხმარებლები (API)</a></li>
+                <li><a href="contact.html">კონტაქტი</a></li>
+                <li><a href="auth.html" class="active" aria-current="page">ავტორიზაცია</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="auth-section">
+            <h2>ავტორიზაცია და რეგისტრაცია</h2>
+            <p>
+                დაცული API რესურსების (მაგ. მომხმარებელთა სია) სანახავად და სამართავად გაიარეთ ავტორიზაცია ან შექმენით ახალი ანგარიში.
+            </p>
+
+            <!-- სტატუსის შეტყობინება -->
+            <div id="auth-alert" class="employees-alert" style="display: none;" role="status"></div>
+
+            <!-- უკვე ავტორიზებული მომხმარებლის პანელი -->
+            <div id="auth-logged-in-box" class="auth-card" style="display: none;">
+                <h3>თქვენ უკვე ავტორიზებული ხართ</h3>
+                <p id="auth-user-info"></p>
+                <div class="form-actions">
+                    <a href="users.html" class="btn-primary-action" style="text-decoration: none;">მომხმარებლების გვერდზე გადასვლა</a>
+                    <button type="button" id="btn-auth-logout" class="btn-cancel">სისტემიდან გასვლა</button>
+                </div>
+            </div>
+
+            <!-- Login / Register ფორმების კონტეინერი -->
+            <div id="auth-forms-box" class="auth-card">
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" id="tab-login" class="auth-tab active" role="tab" aria-selected="true">შესვლა (Login)</button>
+                    <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false">რეგისტრაცია (Register)</button>
+                </div>
+
+                <!-- ავტორიზაციის ფორმა -->
+                <form id="login-form" class="auth-form">
+                    <h3>ანგარიშში შესვლა</h3>
+                    <div class="form-grid">
+                        <p>
+                            <label for="login-email">ელ-ფოსტა: *</label>
+                            <input type="email" id="login-email" placeholder="example@mail.com" required>
+                        </p>
+                        <p>
+                            <label for="login-password">პაროლი: *</label>
+                            <input type="password" id="login-password" placeholder="შეიყვანეთ პაროლი" required>
+                        </p>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="login-submit-btn" class="btn-primary-action">შესვლა</button>
+                    </div>
+                </form>
+
+                <!-- რეგისტრაციის ფორმა -->
+                <form id="register-form" class="auth-form" style="display: none;">
+                    <h3>ახალი ანგარიშის შექმნა</h3>
+                    <div class="form-grid">
+                        <p>
+                            <label for="register-name">სახელი: *</label>
+                            <input type="text" id="register-name" placeholder="მაგ: საბა მჭედლიშვილი" required>
+                        </p>
+                        <p>
+                            <label for="register-email">ელ-ფოსტა: *</label>
+                            <input type="email" id="register-email" placeholder="example@mail.com" required>
+                        </p>
+                        <p>
+                            <label for="register-password">პაროლი (მინ. 6 სიმბოლო): *</label>
+                            <input type="password" id="register-password" placeholder="მინიმუმ 6 სიმბოლო" minlength="6" required>
+                        </p>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="register-submit-btn" class="btn-primary-action">რეგისტრაცია</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <p>&copy; 2026 საბა მჭედლიშვილი. ყველა უფლება დაცულია.</p>
+        <p><small>პორტფოლიო შექმნილია სასწავლო მიზნებისთვის (HTML5, CSS3, Vanilla JS).</small></p>
+        <p><a href="#header">↑ გვერდის დასაწყისში დაბრუნება</a></p>
+    </footer>
+
+</body>
+
+</html>

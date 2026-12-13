@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="საბა მჭედლიშვილის პერსონალური პორტფოლიო - დამწყები ვებ-დეველოპერი">
+    <title>პორტფოლიო | საბა მჭედლიშვილი</title>
+
+    <style>
+        :root {
+            /* Light Theme (ნაგულისხმევი) */
+            --bg-color: #faf7f2;
+            --card-bg: #ffffff;
+            --card-border: #eee5dc;
+            --text-primary: #53392c;
+            --text-secondary: #7d6b5e;
+            --heading-color: #53392c;
+            --accent-color: #53392c;
+            --accent-hover: #3d281e;
+            --btn-text: #ffffff;
+            --btn-secondary-bg: #eee4d9;
+            --btn-secondary-text: #53392c;
+            --btn-secondary-hover: #dfd2c4;
+            --nav-bg: #f7f2ec;
+            --nav-border: #eadfd4;
+            --nav-text: #53392c;
+            --card-shadow: 0 4px 14px rgba(83, 57, 44, 0.05);
+            --border-accent: #ecdcd0;
+            --item-bg: #fbf8f4;
+            --item-border: #ece2d7;
+            --input-bg: #ffffff;
+            --input-border: #d5c6b7;
+            --input-focus-shadow: rgba(83, 57, 44, 0.15);
+            --progress-bg: #eadecf;
+            --progress-bar: #53392c;
+            --table-th-bg: #f5ede4;
+            --table-border: #eee5dc;
+            --table-hover: #faf5ee;
+            --blockquote-bg: #faf6f1;
+            --fieldset-bg: #fdfbf8;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"],
+        body.dark-theme {
+            --bg-color: #171412;
+            --card-bg: #231f1c;
+            --card-border: #38312b;
+            --text-primary: #f5eee8;
+            --text-secondary: #b8a89a;
+            --heading-color: #f5eee8;
+            --accent-color: #c4956d;
+            --accent-hover: #d9aa82;
+            --btn-text: #171412;
+            --btn-secondary-bg: #332c26;
+            --btn-secondary-text: #f5eee8;
+            --btn-secondary-hover: #423932;
+            --nav-bg: #2c2621;
+            --nav-border: #423a33;
+            --nav-text: #f5eee8;
+            --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+            --border-accent: #3d352d;
+            --item-bg: #1c1815;
+            --item-border: #38312b;
+            --input-bg: #1a1614;
+            --input-border: #4a4037;
+            --input-focus-shadow: rgba(196, 149, 109, 0.25);
+            --progress-bg: #362e27;
+            --progress-bar: #c4956d;
+            --table-th-bg: #2c2520;
+            --table-border: #3d352d;
+            --table-hover: #29231e;
+            --blockquote-bg: #1e1a17;
+            --fieldset-bg: #1c1815;
+        }
+
+        /* 
+          1. გლობალური პარამეტრები და Box-Sizing:
+        */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 
+          2. ძირითადი გვერდის პარამეტრები (Body):
+        */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px 0;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* 
+          3. კონტეინერები (Header, Main, Footer):
+        */
+        header,
+        main,
+        footer {
+            width: 90%;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* 
+          4. ჰედერი (Header):
+        */
+        header {
+            background-color: var(--card-bg);
+            padding: 1.8rem 2rem;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+            position: relative;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .header-titles {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* სათაურების სტილები */
+        h1 {
+            color: var(--heading-color);
+            font-size: 2.1rem;
+            margin-top: 0;
+            margin-bottom: 0.3rem;
+            transition: color 0.3s ease;
+        }
+
+        .brand-link {
+            color: inherit;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .brand-link:hover {
+            opacity: 0.85;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            margin: 0;
+            font-size: 0.98rem;
+            transition: color 0.3s ease;
+        }
+
+        .subtitle strong {
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+
+        h2 {
+            color: var(--heading-color);
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--border-accent);
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        h3 {
+            color: var(--heading-color);
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        hr {
+            display: none;
+        }
+
+        /* 
+          5. ჰედერის მართვის ღილაკები (Theme Toggle და Burger Menu):
+        */
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 40px;
+            background-color: var(--nav-bg);
+            border: 1px solid var(--nav-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease, color 0.25s ease;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--btn-secondary-hover);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle-btn:active {
+            transform: scale(0.95);
+        }
+
+        .theme-toggle-btn:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        .theme-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        /* Light რეჟიმში ჩანს მთვარე */
+        .sun-icon {
+            display: none;
+        }
+
+        .moon-icon {
+            display: inline-flex;
+        }
+
+        /* Dark რეჟიმში ჩანს მზე */
+        [data-theme="dark"] .sun-icon,
+        body.dark-theme .sun-icon {
+            display: inline-flex;
+            color: #f5c542;
+        }
+
+        [data-theme="dark"] .moon-icon,
+        body.dark-theme .moon-icon {
+            display: none;
+        }
+
+        /* 
+          6. ბურგერ მენიუს ღილაკი:
+        */
+        .burger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 44px;
+            height: 40px;
+            padding: 9px 8px;
+            background-color: var(--nav-bg);
+            border: 1px solid var(--nav-border);
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            user-select: none;
+        }
+
+        .burger-btn:hover {
+            background-color: var(--btn-secondary-hover);
+        }
+
+        .burger-btn:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        .burger-line {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-primary);
+            border-radius: 3px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.2s ease,
+                background-color 0.3s ease;
+            transform-origin: center;
+        }
+
+        /* ბურგერ ხაზების ანიმაცია X-ად */
+        .burger-btn.is-active .burger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+            background-color: var(--accent-color);
+        }
+
+        .burger-btn.is-active .burger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .burger-btn.is-active .burger-line:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+            background-color: var(--accent-color);
+        }
+
+        /* 
+          7. ნავიგაცია (Navigation):
+        */
+        nav {
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: var(--nav-text);
+            text-decoration: none;
+            background-color: var(--nav-bg);
+            border: 1px solid var(--nav-border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        /* აქტიური ღილაკის სტილი */
+        nav a.active {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 
+          8. სექციები (Sections):
+        */
+        section {
+            background-color: var(--card-bg);
+            padding: 24px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            scroll-margin-top: 20px;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        figure {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        figure img {
+            width: 180px;
+            height: 180px;
+            max-width: 100%;
+            border-radius: 50%;
+            border: 4px solid var(--card-border);
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: border-color 0.3s ease;
+        }
+
+        figcaption {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 8px;
+            transition: color 0.3s ease;
+        }
+
+        blockquote {
+            background-color: var(--blockquote-bg);
+            border-left: 4px solid var(--accent-color);
+            margin: 15px 0;
+            padding: 12px 20px;
+            font-style: italic;
+            color: var(--text-primary);
+            border-radius: 0 8px 8px 0;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* 
+          9. უნარები (Skills):
+        */
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .skills-list li {
+            background-color: var(--item-bg);
+            border: 1px solid var(--item-border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-title {
+            color: var(--heading-color);
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .skills-list progress {
+            width: 100%;
+            height: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: none;
+            background-color: var(--progress-bg);
+        }
+
+        .skills-list progress::-webkit-progress-bar {
+            background-color: var(--progress-bg);
+        }
+
+        .skills-list progress::-webkit-progress-value {
+            background-color: var(--progress-bar);
+        }
+
+        .skills-list progress::-moz-progress-bar {
+            background-color: var(--progress-bar);
+        }
+
+        .skill-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        details {
+            background-color: var(--item-bg);
+            border: 1px solid var(--item-border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        details summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+
+        details ul {
+            margin: 10px 0 0 20px;
+            padding: 0;
+        }
+
+        details li {
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        /* პროექტების ბარათები (Article) */
+        article {
+            background-color: var(--item-bg);
+            border: 1px solid var(--item-border);
+            border-left: 4px solid var(--accent-color);
+            padding: 16px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        article header p {
+            margin: 0 0 8px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        /* 
+          10. ცხრილი (Table):
+        */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--item-border);
+        }
+
+        table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+            transition: background-color 0.3s ease;
+        }
+
+        caption {
+            padding: 10px;
+            font-size: 1.05rem;
+            color: var(--heading-color);
+            caption-side: top;
+            text-align: left;
+            transition: color 0.3s ease;
+        }
+
+        th,
+        td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--table-border);
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+
+        th {
+            background-color: var(--table-th-bg);
+            color: var(--heading-color);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text-primary);
+        }
+
+        tbody tr:hover {
+            background-color: var(--table-hover);
+        }
+
+        /* 
+          11. ფორმა და ღილაკები (Form & Inputs):
+        */
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .contact-info li {
+            margin-bottom: 8px;
+        }
+
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            word-break: break-all;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        fieldset {
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 20px;
+            background-color: var(--fieldset-bg);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        legend {
+            color: var(--accent-color);
+            font-weight: bold;
+            padding: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border: 1px solid var(--input-border);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.3s ease, color 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--input-focus-shadow);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            border: none;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s, color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button[type="reset"] {
+            background-color: var(--btn-secondary-bg);
+            color: var(--btn-secondary-text);
+        }
+
+        button[type="reset"]:hover {
+            background-color: var(--btn-secondary-hover);
+        }
+
+        /* 12. ფუტერი (Footer) */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==========================================================================
+           13. რესფონსიული დიზაინი (Responsive Design / Media Queries):
+           ========================================================================== */
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 12px 0;
+            }
+
+            header,
+            main,
+            footer {
+                width: 94%;
+            }
+
+            header {
+                padding: 1.25rem 1rem;
+                margin-bottom: 18px;
+            }
+
+            .header-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+                gap: 12px;
+            }
+
+            .header-titles {
+                flex: 1;
+                min-width: 0;
+            }
+
+            h1 {
+                font-size: 1.55rem;
+                margin-bottom: 4px;
+                word-break: break-word;
+            }
+
+            .subtitle {
+                font-size: 0.88rem;
+                line-height: 1.4;
+            }
+
+            /* ბურგერ ღილაკის გამოჩენა მობილურზე */
+            .burger-btn {
+                display: flex;
+            }
+
+            /* მობილური ნავიგაცია - ნაგულისხმევად დამალულია */
+            #main-nav {
+                display: none;
+                margin-top: 15px;
+                padding-top: 15px;
+                border-top: 1px solid var(--border-accent);
+            }
+
+            /* JavaScript-ით მენიუს გამოჩენა (.is-open კლასით) */
+            #main-nav.is-open {
+                display: block;
+                animation: slideDown 0.25s ease-out;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 8px;
+                margin: 0;
+                width: 100%;
+            }
+
+            nav a {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 12px 16px;
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 18px 16px;
+                margin-bottom: 18px;
+            }
+
+            h2 {
+                font-size: 1.35rem;
+            }
+
+            figure img {
+                width: 150px;
+                height: 150px;
+            }
+
+            article {
+                padding: 14px 16px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 8px 0;
+            }
+
+            header,
+            main,
+            footer {
+                width: 95%;
+            }
+
+            header {
+                padding: 1rem;
+                border-radius: 10px;
+            }
+
+            h1 {
+                font-size: 1.35rem;
+            }
+
+            .subtitle {
+                font-size: 0.82rem;
+            }
+
+            .theme-toggle-btn {
+                width: 38px;
+                height: 38px;
+            }
+
+            .burger-btn {
+                width: 38px;
+                height: 38px;
+                padding: 8px 7px;
+            }
+
+            section {
+                padding: 14px 12px;
+                border-radius: 10px;
+                margin-bottom: 14px;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            figure img {
+                width: 130px;
+                height: 130px;
+            }
+
+            fieldset {
+                padding: 14px 10px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form-actions button {
+                width: 100%;
+                margin-right: 0;
+                padding: 12px;
+            }
+
+            footer {
+                padding: 15px 10px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* სექციის ბოლოში არსებული 'ყველა სექციის ჩვენება' ღილაკი */
+        .section-footer-nav {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--border-accent);
+            text-align: center;
+        }
+
+        .btn-show-all {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--btn-secondary-bg);
+            color: var(--btn-secondary-text);
+            border: 1px solid var(--card-border);
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-show-all:hover {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            border-color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .btn-show-all:active {
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           14. თანამშრომლების სექცია (JSONPlaceholder API)
+           ========================================================================== */
+        .employees-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        #employee-search {
+            flex: 1;
+            min-width: 220px;
+            margin-top: 0;
+        }
+
+        .btn-primary-action {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .btn-primary-action:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .add-employee-card {
+            background-color: var(--item-bg);
+            border: 1px solid var(--item-border);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 22px;
+            animation: slideDown 0.25s ease-out;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 15px;
+        }
+
+        .form-grid p {
+            margin: 0;
+        }
+
+        .form-grid label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--heading-color);
+        }
+
+        .btn-cancel {
+            background-color: var(--btn-secondary-bg);
+            color: var(--btn-secondary-text);
+        }
+
+        .employees-alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideDown 0.2s ease-out;
+        }
+
+        .employees-alert.success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+
+        [data-theme="dark"] .employees-alert.success,
+        body.dark-theme .employees-alert.success {
+            background-color: #1b3820;
+            color: #a5d6a7;
+            border-color: #2e7d32;
+        }
+
+        .employees-alert.info {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #bbdefb;
+        }
+
+        [data-theme="dark"] .employees-alert.info,
+        body.dark-theme .employees-alert.info {
+            background-color: #1a2c3d;
+            color: #90caf9;
+            border-color: #1e4976;
+        }
+
+        .employees-loading {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 12px;
+            border: 3px solid var(--card-border);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .employees-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .employee-card {
+            background-color: var(--item-bg);
+            border: 1px solid var(--item-border);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent-color);
+        }
+
+        .employee-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .employee-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .employee-title h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.3;
+        }
+
+        .employee-username {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .employee-details {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 14px 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .employee-details li {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            word-break: break-all;
+        }
+
+        .employee-details a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .employee-details a:hover {
+            text-decoration: underline;
+        }
+
+        .employee-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background-color: var(--card-border);
+            color: var(--text-primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .employee-actions {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 10px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .btn-delete-emp {
+            background-color: transparent;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        [data-theme="dark"] .btn-delete-emp,
+        body.dark-theme .btn-delete-emp {
+            color: #ef9a9a;
+            border-color: #893333;
+        }
+
+        .btn-delete-emp:hover {
+            background-color: #c62828;
+            color: #ffffff;
+            border-color: #c62828;
+        }
+    </style>
+
+    <!-- გარე CSS და JS ფაილები (თუ ცალკე ფაილებიც ატვირთულია) -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- საიტის მთავარი ჰედერი და ნავიგაცია -->
+    <header id="header">
+        <div class="header-top">
+            <div class="header-titles">
+                <h1><a href="index.html" class="brand-link">საბა მჭედლიშვილი</a></h1>
+                <p class="subtitle"><strong>დამწყები ვებ-დეველოპერი (16 წლის) | Frontend ენთუზიასტი</strong></p>
+            </div>
+
+            <!-- ჰედერის მართვის ღილაკები: თემის გადამრთველი და ბურგერ მენიუ -->
+            <div class="header-controls">
+                <!-- Light / Dark თემის გადასართველი ღილაკი -->
+                <button id="theme-toggle" class="theme-toggle-btn" type="button"
+                    aria-label="თემის შეცვლა (Light / Dark)" title="თემის შეცვლა">
+                    <span class="theme-icon sun-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                    <span class="theme-icon moon-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- ბურგერ მენიუს ღილაკი (მობილურის რეზოლუციაზე) -->
+                <button class="burger-btn" id="burger-btn" type="button" aria-label="ნავიგაციის მენიუს გახსნა"
+                    aria-expanded="false" aria-controls="main-nav">
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- მთავარი ნავიგაცია (სექციების გაფილტვრა / ჩვენება) -->
+        <nav id="main-nav" aria-label="მთავარი ნავიგაცია">
+            <ul>
+                <li><a href="#all" class="nav-filter-btn active" data-filter="all">ყველა</a></li>
+                <li><a href="#about" class="nav-filter-btn" data-filter="about">ჩემ შესახებ</a></li>
+                <li><a href="#skills" class="nav-filter-btn" data-filter="skills">უნარები</a></li>
+                <li><a href="#projects" class="nav-filter-btn" data-filter="projects">პროექტები</a></li>
+                <li><a href="#employees" class="nav-filter-btn" data-filter="employees">თანამშრომლები</a></li>
+                <li><a href="#goals" class="nav-filter-btn" data-filter="goals">სასწავლო მიზნები</a></li>
+                <li><a href="#contact" class="nav-filter-btn" data-filter="contact">კონტაქტი</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <!-- ძირითადი შიგთავსი -->
+    <main>
+
+        <!-- 1. ჩემ შესახებ სექცია -->
+        <section id="about">
+            <h2>ჩემ შესახებ</h2>
+            <figure>
+                <img src="nle-choppa.jpg" alt="NLE Choppa - Top Shotta" width="200" height="200"
+                    style="object-fit: cover;"
+                    onerror="this.onerror=null; this.src='https://i.scdn.co/image/ab67616d0000b27365bc1bfbb95ff5264f788839';">
+                <figcaption>NLE Choppa - Top Shotta</figcaption>
+            </figure>
+            <p>
+                გამარჯობა! მე ვარ საბა მჭედლიშვილი, 16 წლის. ახლახან დავიწყე პროგრამირების შესწავლა და ძალიან
+                მაინტერესებს ვებ-ტექნოლოგიები.
+                ამ ეტაპზე აქტიურად ვსწავლობ <strong>HTML5-ს</strong>, <strong>CSS3-სა</strong> და
+                <strong>JavaScript-ის</strong> საფუძვლებს.
+            </p>
+            <p>
+                ჩემი მიზანია შევქმნა სუფთა, სემანტიკური და მომხმარებლისთვის მოსახერხებელი ვებ-გვერდები.
+            </p>
+            <blockquote>
+                <p><em>„ყველა გამოცდილი დეველოპერი ოდესღაც დამწყები იყო.“</em></p>
+            </blockquote>
+            <div class="section-footer-nav" style="display: none;">
+                <button type="button" class="btn-show-all">← ყველა სექციის ჩვენება</button>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- 2. უნარ-ჩვევების სექცია -->
+        <section id="skills">
+            <h2>უნარები და ტექნოლოგიები</h2>
+            <ul class="skills-list">
+                <li>
+                    <span class="skill-title"><strong>HTML5</strong> - სემანტიკური მარკირება</span>
+                    <progress value="85" max="100">85%</progress>
+                    <span class="skill-desc">სემანტიკური ელემენტები, ფორმები, ცხრილები და ხელმისაწვდომობა (A11y).</span>
+                </li>
+                <li>
+                    <span class="skill-title"><strong>CSS3</strong> - სტილები და დიზაინი</span>
+                    <progress value="70" max="100">70%</progress>
+                    <span class="skill-desc">Flexbox, Grid, მედია მოთხოვნები (Media Queries) და რესფონსიული
+                        განლაგება.</span>
+                </li>
+                <li>
+                    <span class="skill-title"><strong>JavaScript</strong> - საბაზისო ინტერაქციები</span>
+                    <progress value="50" max="100">50%</progress>
+                    <span class="skill-desc">DOM-თან მუშაობა, მოვლენების დამუშავება (Event Listeners) და ლოგიკა.</span>
+                </li>
+                <li>
+                    <span class="skill-title"><strong>Git & GitHub</strong> - ვერსიების კონტროლი</span>
+                    <progress value="45" max="100">45%</progress>
+                    <span class="skill-desc">კოდის ატვირთვა, რეპოზიტორიების მართვა და GitHub Pages.</span>
+                </li>
+            </ul>
+
+            <details>
+                <summary>დამატებითი დეტალები სასწავლო პროგრამის შესახებ</summary>
+                <ul>
+                    <li>Semantic Tags: &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt;,
+                        &lt;footer&gt;</li>
+                    <li>CSS Variables, Flexbox, Media Queries (Mobile First & Desktop)</li>
+                    <li>ფორმის ვალიდაციები და ტიპები</li>
+                </ul>
+            </details>
+            <div class="section-footer-nav" style="display: none;">
+                <button type="button" class="btn-show-all">← ყველა სექციის ჩვენება</button>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- 3. პროექტების სექცია -->
+        <section id="projects">
+            <h2>ჩემი პროექტები</h2>
+
+            <article>
+                <header>
+                    <h3>პროექტი 1: პირადი სავიზიტო გვერდი</h3>
+                    <p><small>ტექნოლოგიები: HTML5, CSS3</small></p>
+                </header>
+                <p>
+                    ჩემი პირველი საგანმანათლებლო პროექტი, სადაც შევქმენი მარტივი და სუფთა სტრუქტურის მქონე სავიზიტო
+                    ბარათი.
+                </p>
+                <footer>
+                    <p>სტატუსი: <strong>დასრულებული</strong></p>
+                </footer>
+            </article>
+
+            <article>
+                <header>
+                    <h3>პროექტი 2: რესფონსიული პორტფოლიო</h3>
+                    <p><small>ტექნოლოგიები: HTML5, CSS3 (Variables, Flexbox), JavaScript</small></p>
+                </header>
+                <p>
+                    პორტფოლიო, რომელიც სრულად მორგებულია მობილურ ეკრანებზე: გააჩნია ფუნქციური JavaScript ბურგერ მენიუ და
+                    Light/Dark თემის გადამრთველი.
+                </p>
+                <footer>
+                    <p>სტატუსი: <strong>მიმდინარე</strong></p>
+                </footer>
+            </article>
+            <div class="section-footer-nav" style="display: none;">
+                <button type="button" class="btn-show-all">← ყველა სექციის ჩვენება</button>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- 4. თანამშრომლების სექცია (JSONPlaceholder API: GET, POST, DELETE) -->
+        <section id="employees">
+            <h2>ჩვენი გუნდი / თანამშრომლები</h2>
+            <p>
+                თანამშრომელთა სია დინამიკურად იტვირთება <strong>JSONPlaceholder API</strong>-დან (HTTP <code>GET</code>
+                მეთოდით).
+                ასევე ინტეგრირებულია ახლის დამატება (<code>POST</code>) და წაშლა (<code>DELETE</code>).
+            </p>
+
+            <!-- საძიებო ველი და დამატების ღილაკი -->
+            <div class="employees-controls">
+                <input type="text" id="employee-search"
+                    placeholder="მოძებნეთ თანამშრომელი სახელით, მეილით ან კომპანიით..." aria-label="თანამშრომლის ძებნა">
+                <button type="button" id="btn-toggle-add-form" class="btn-primary-action">+ თანამშრომლის დამატება
+                    (POST)</button>
+            </div>
+
+            <!-- ახალი თანამშრომლის დამატების ფორმა (HTTP POST) -->
+            <form id="add-employee-form" class="add-employee-card" style="display: none;">
+                <h3>ახალი თანამშრომლის დამატება (POST მეთოდი)</h3>
+                <p><small>ფორმა აგზავნის <code>POST</code> მოთხოვნას სერვერზე და ამატებს თანამშრომელს სიის
+                        თავში:</small></p>
+
+                <div class="form-grid">
+                    <p>
+                        <label for="emp-name">სახელი და გვარი: *</label>
+                        <input type="text" id="emp-name" placeholder="მაგ: გიორგი ბერიძე" required>
+                    </p>
+                    <p>
+                        <label for="emp-email">ელ-ფოსტა: *</label>
+                        <input type="email" id="emp-email" placeholder="giorgi@example.com" required>
+                    </p>
+                    <p>
+                        <label for="emp-company">კომპანია / პოზიცია:</label>
+                        <input type="text" id="emp-company" placeholder="მაგ: Romaguera">
+                    </p>
+                    <p>
+                        <label for="emp-city">ქალაქი:</label>
+                        <input type="text" id="emp-city" placeholder="მაგ: თბილისი">
+                    </p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="emp-submit-btn">დამატება (გაგზავნე POST)</button>
+                    <button type="button" id="btn-cancel-add" class="btn-cancel">გაუქმება</button>
+                </div>
+            </form>
+
+            <!-- სტატუსის / შეტყობინების ველი -->
+            <div id="employees-alert" class="employees-alert" style="display: none;" role="status"></div>
+
+            <!-- ლოუდერი მონაცემების ჩატვირთვისას -->
+            <div id="employees-loading" class="employees-loading">
+                <div class="spinner"></div>
+                <p>თანამშრომლების სია იტვირთება სერვერიდან...</p>
+            </div>
+
+            <!-- თანამშრომლების ბარათების ბადე -->
+            <div id="employees-grid" class="employees-grid"></div>
+
+            <div class="section-footer-nav" style="display: none;">
+                <button type="button" class="btn-show-all">← ყველა სექციის ჩვენება</button>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- 5. სასწავლო მიზნების ცხრილი -->
+        <section id="goals">
+            <h2>სასწავლო მიზნები და გეგმა</h2>
+
+            <div class="table-container">
+                <table>
+                    <caption><strong>2026 წლის სასწავლო გეგმა და ვადები</strong></caption>
+                    <thead>
+                        <tr>
+                            <th>ტექნოლოგია / თემა</th>
+                            <th>დონე</th>
+                            <th>სავარაუდო ვადა</th>
+                            <th>სტატუსი</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HTML5 & CSS3 საფუძვლები</td>
+                            <td>საბაზისო / საშუალო</td>
+                            <td>თებერვალი 2026</td>
+                            <td>დასრულებული</td>
+                        </tr>
+                        <tr>
+                            <td>რესფონსიული დიზაინი & Flexbox/Grid</td>
+                            <td>საშუალო</td>
+                            <td>მარტი 2026</td>
+                            <td>მიმდინარე</td>
+                        </tr>
+                        <tr>
+                            <td>JavaScript ES6+ საფუძვლები</td>
+                            <td>საბაზისო</td>
+                            <td>აპრილი 2026</td>
+                            <td>დაწყებული</td>
+                        </tr>
+                        <tr>
+                            <td>React.js ან სხვა თანამედროვე ბიბლიოთეკა</td>
+                            <td>დამწყები</td>
+                            <td>მაისი 2026</td>
+                            <td>დაგეგმილი</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="section-footer-nav" style="display: none;">
+                <button type="button" class="btn-show-all">← ყველა სექციის ჩვენება</button>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- 5. საკონტაქტო სექცია -->
+        <section id="contact">
+            <h2>კონტაქტი</h2>
+            <p>თუ გაქვთ რაიმე შეკითხვა, იდეა ან შემოთავაზება, სიამოვნებით მოგისმენთ:</p>
+
+            <ul class="contact-info">
+                <li><strong>ელ-ფოსტა:</strong> <a
+                        href="mailto:saba.mchedlishvili@example.com">saba.mchedlishvili@example.com</a></li>
+                <li><strong>ტელეფონი:</strong> <a href="tel:+995599690991">+995 599 69 09 91</a></li>
+                <li><strong>GitHub:</strong> <a href="https://github.com" target="_blank"
+                        rel="noopener noreferrer">github.com/sabamchedlishvili</a></li>
+            </ul>
+
+            <form action="#" method="post">
+                <fieldset>
+                    <legend><strong>საკონტაქტო ფორმა</strong></legend>
+
+                    <p>
+                        <label for="full-name">თქვენი სახელი: <abbr title="სავალდებულო">*</abbr></label><br>
+                        <input type="text" id="full-name" name="name" placeholder="მაგ: გიორგი" required>
+                    </p>
+
+                    <p>
+                        <label for="email">ელ-ფოსტა: <abbr title="სავალდებულო">*</abbr></label><br>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    </p>
+
+                    <p>
+                        <label for="topic">თემა:</label><br>
+                        <select id="topic" name="topic">
+                            <option value="feedback">რჩევა / უკუკავშირი</option>
+                            <option value="question">შეკითხვა</option>
+                            <option value="other">სხვა</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="message">შეტყობინება: <abbr title="სავალდებულო">*</abbr></label><br>
+                        <textarea id="message" name="message" rows="5" cols="40"
+                            placeholder="დაწერეთ თქვენი შეტყობინება..." required></textarea>
+                    </p>
+
+                    <div class="form-actions">
+                        <button type="submit">შეტყობინების გაგზავნა</button>
+                        <button type="reset">გასუფთავება</button>
+                    </div>
+                </fieldset>
+            </form>
+            <div class="section-footer-nav" style="display: none;">
+                <button type="button" class="btn-show-all">← ყველა სექციის ჩვენება</button>
+            </div>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <!-- საიტის ფუტერი -->
+    <footer id="footer">
+        <p>&copy; 2026 საბა მჭედლიშვილი. ყველა უფლება დაცულია.</p>
+        <p><a href="#header">დაბრუნება გვერდის თავში</a></p>
+    </footer>
+
+    <!-- ==========================================================================
+         ყველა JavaScript კოდი ჩაშენებულია პირდაპირ ამ index.html ფაილში (Internal JS),
+         რათა GitHub-ზე ან ტელეფონზე ცალკე გახსნის დროსაც სრულად იმუშაოს:
+         - Light / Dark თემის გადართვა და შენახვა (localStorage);
+         - მობილური ბურგერ მენიუს გახსნა/დახურვა;
+         - გარე დაკლიკების და Escape ღილაკის მხარდაჭერა.
+         ========================================================================== -->
+    <script>
+        (function () {
+            if (window.__portfolioInit) return;
+            window.__portfolioInit = true;
+
+            function initPortfolio() {
+                // 1. Light / Dark თემის მართვა
+                var themeToggleBtn = document.getElementById('theme-toggle');
+
+                function getStoredTheme() {
+                    var saved = localStorage.getItem('portfolio-theme');
+                    if (saved === 'dark' || saved === 'light') {
+                        return saved;
+                    }
+                    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                        return 'dark';
+                    }
+                    return 'light';
+                }
+
+                function applyTheme(theme) {
+                    if (theme === 'dark') {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        document.body.classList.add('dark-theme');
+                    } else {
+                        document.documentElement.removeAttribute('data-theme');
+                        document.body.classList.remove('dark-theme');
+                    }
+                    localStorage.setItem('portfolio-theme', theme);
+
+                    if (themeToggleBtn) {
+                        var isDark = (theme === 'dark');
+                        themeToggleBtn.setAttribute('aria-label', isDark ? 'სინათლის (Light) თემაზე გადართვა' : 'ბნელ (Dark) თემაზე გადართვა');
+                        themeToggleBtn.setAttribute('title', isDark ? 'Light რეჟიმი' : 'Dark რეჟიმი');
+                    }
+                }
+
+                applyTheme(getStoredTheme());
+
+                if (themeToggleBtn) {
+                    themeToggleBtn.addEventListener('click', function () {
+                        var isDark = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-theme');
+                        applyTheme(isDark ? 'light' : 'dark');
+                    });
+                }
+
+                // 2. მობილური ბურგერ მენიუს მართვა
+                var burgerBtn = document.getElementById('burger-btn');
+                var mainNav = document.getElementById('main-nav');
+                var navLinks = document.querySelectorAll('#main-nav a');
+
+                if (burgerBtn && mainNav) {
+                    burgerBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        toggleMobileNav();
+                    });
+
+                    burgerBtn.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggleMobileNav();
+                        }
+                    });
+
+                    function toggleMobileNav() {
+                        var isOpen = mainNav.classList.toggle('is-open');
+                        burgerBtn.classList.toggle('is-active', isOpen);
+                        burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                        burgerBtn.setAttribute('aria-label', isOpen ? 'ნავიგაციის მენიუს დახურვა' : 'ნავიგაციის მენიუს გახსნა');
+                    }
+
+                    function closeMobileNav() {
+                        if (mainNav.classList.contains('is-open')) {
+                            mainNav.classList.remove('is-open');
+                            burgerBtn.classList.remove('is-active');
+                            burgerBtn.setAttribute('aria-expanded', 'false');
+                            burgerBtn.setAttribute('aria-label', 'ნავიგაციის მენიუს გახსნა');
+                        }
+                    }
+
+                    // ==========================================
+                    // 3. სექციების გაფილტვრა / ცალკე ჩვენება
+                    // ==========================================
+                    var allSections = document.querySelectorAll('main section');
+                    var footerNavButtons = document.querySelectorAll('.section-footer-nav');
+                    var brandLink = document.querySelector('.brand-link');
+
+                    function showSection(filter) {
+                        var target = (!filter || filter === 'all' || filter === '#all') ? 'all' : filter.replace('#', '');
+
+                        if (target === 'all') {
+                            // ყველა სექციის ერთად ჩვენება (საწყისი ხედი)
+                            allSections.forEach(function (sec) {
+                                sec.style.display = 'block';
+                            });
+
+                            // ყველა სექციის ბოლოს ღილაკის დამალვა
+                            footerNavButtons.forEach(function (footerBox) {
+                                footerBox.style.display = 'none';
+                            });
+
+                            // აქტიური ღილაკის მონიშვნა 'ყველა'
+                            navLinks.forEach(function (link) {
+                                if (link.getAttribute('data-filter') === 'all') {
+                                    link.classList.add('active');
+                                } else {
+                                    link.classList.remove('active');
+                                }
+                            });
+
+                            try {
+                                history.replaceState(null, '', '#all');
+                            } catch (err) { }
+                        } else {
+                            var selectedSection = document.getElementById(target);
+                            if (selectedSection) {
+                                // მხოლოდ არჩეული სექციის ჩვენება, დანარჩენის დამალვა
+                                allSections.forEach(function (sec) {
+                                    if (sec.id === target) {
+                                        sec.style.display = 'block';
+                                    } else {
+                                        sec.style.display = 'none';
+                                    }
+                                });
+
+                                // მხოლოდ ამ სექციაში '← ყველა სექციის ჩვენება' ღილაკის გამოჩენა
+                                footerNavButtons.forEach(function (footerBox) {
+                                    if (footerBox.closest('section') === selectedSection) {
+                                        footerBox.style.display = 'block';
+                                    } else {
+                                        footerBox.style.display = 'none';
+                                    }
+                                });
+
+                                // ნავიგაციის აქტიური ღილაკის განახლება
+                                navLinks.forEach(function (link) {
+                                    if (link.getAttribute('data-filter') === target) {
+                                        link.classList.add('active');
+                                    } else {
+                                        link.classList.remove('active');
+                                    }
+                                });
+
+                                try {
+                                    history.replaceState(null, '', '#' + target);
+                                } catch (err) { }
+                            }
+                        }
+
+                        // გვერდის თავში რბილად დაბრუნება
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+
+                    // ნავიგაციის ღილაკებზე დაჭერის დამუშავება
+                    navLinks.forEach(function (link) {
+                        link.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            var filter = link.getAttribute('data-filter');
+                            showSection(filter);
+                            closeMobileNav();
+                        });
+                    });
+
+                    // '← ყველა სექციის ჩვენება' ღილაკებზე დაჭერა
+                    document.querySelectorAll('.btn-show-all').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            showSection('all');
+                        });
+                    });
+
+                    // ჰედერის სახელზე (საბა მჭედლიშვილი) დაჭერისას ყველა სექციის გამოჩენა
+                    if (brandLink) {
+                        brandLink.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            showSection('all');
+                        });
+                    }
+
+                    // ბრაუზერის მისამართის ჰეშის შემოწმება ჩატვირთვისას
+                    var currentHash = window.location.hash ? window.location.hash.replace('#', '') : 'all';
+                    if (['about', 'skills', 'projects', 'employees', 'goals', 'contact'].indexOf(currentHash) !== -1) {
+                        showSection(currentHash);
+                    } else {
+                        showSection('all');
+                    }
+
+                    // ბრაუზერის Back/Forward ისრებზე დაჭერისას
+                    window.addEventListener('hashchange', function () {
+                        var hash = window.location.hash ? window.location.hash.replace('#', '') : 'all';
+                        showSection(hash);
+                    });
+
+                    // ==========================================
+                    // 4. თანამშრომლების მართვა (JSONPlaceholder API: GET, POST, DELETE)
+                    // ==========================================
+                    var employeesLoaded = false;
+                    var employeesList = [];
+
+                    function escapeHtml(str) {
+                        if (!str) return '';
+                        return String(str)
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;')
+                            .replace(/"/g, '&quot;')
+                            .replace(/'/g, '&#039;');
+                    }
+
+                    function showEmployeeAlert(msg, type) {
+                        var alertBox = document.getElementById('employees-alert');
+                        if (!alertBox) return;
+                        alertBox.textContent = msg;
+                        alertBox.className = 'employees-alert ' + (type || 'info');
+                        alertBox.style.display = 'flex';
+                        setTimeout(function () {
+                            alertBox.style.display = 'none';
+                        }, 5000);
+                    }
+
+                    function loadEmployees() {
+                        if (employeesLoaded) return;
+                        var grid = document.getElementById('employees-grid');
+                        var loading = document.getElementById('employees-loading');
+                        if (!grid) return;
+
+                        // HTTP GET მეთოდი - მონაცემების წამოღება სერვერიდან
+                        fetch('https://jsonplaceholder.typicode.com/users')
+                            .then(function (response) {
+                                if (!response.ok) throw new Error('ქსელის შეცდომა');
+                                return response.json();
+                            })
+                            .then(function (users) {
+                                employeesList = users;
+                                employeesLoaded = true;
+                                if (loading) loading.style.display = 'none';
+                                renderEmployees(employeesList);
+                            })
+                            .catch(function (error) {
+                                if (loading) {
+                                    loading.innerHTML = '<p style="color: #c62828;">ვერ მოხერხდა თანამშრომლების ჩატვირთვა. გთხოვთ შეამოწმოთ ინტერნეტის კავშირი.</p>';
+                                }
+                            });
+                    }
+
+                    function renderEmployees(users) {
+                        var grid = document.getElementById('employees-grid');
+                        if (!grid) return;
+                        grid.innerHTML = '';
+
+                        if (!users || users.length === 0) {
+                            grid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-secondary); padding: 25px;">თანამშრომელი ვერ მოიძებნა.</p>';
+                            return;
+                        }
+
+                        users.forEach(function (user) {
+                            var initials = user.name ? user.name.split(' ').map(function (n) { return n[0]; }).slice(0, 2).join('') : 'U';
+                            var companyName = (user.company && user.company.name) ? user.company.name : 'დამოუკიდებელი';
+                            var city = (user.address && user.address.city) ? user.address.city : '';
+
+                            var card = document.createElement('div');
+                            card.className = 'employee-card';
+                            card.setAttribute('data-id', user.id);
+                            card.innerHTML =
+                                '<div class="employee-header">' +
+                                '<div class="employee-avatar">' + initials + '</div>' +
+                                '<div class="employee-title">' +
+                                '<h3>' + escapeHtml(user.name) + '</h3>' +
+                                '<span class="employee-username">@' + escapeHtml(user.username || 'user') + '</span>' +
+                                '</div>' +
+                                '</div>' +
+                                '<ul class="employee-details">' +
+                                '<li><strong>კომპანია:</strong> <span class="employee-badge">' + escapeHtml(companyName) + '</span></li>' +
+                                '<li><strong>ელ-ფოსტა:</strong> <a href="mailto:' + escapeHtml(user.email) + '">' + escapeHtml(user.email) + '</a></li>' +
+                                (user.phone ? '<li><strong>ტელ:</strong> ' + escapeHtml(user.phone) + '</li>' : '') +
+                                (city ? '<li><strong>ქალაქი:</strong> ' + escapeHtml(city) + '</li>' : '') +
+                                '</ul>' +
+                                '<div class="employee-actions">' +
+                                '<button type="button" class="btn-delete-emp" data-id="' + user.id + '" title="თანამშრომლის წაშლა (HTTP DELETE)">წაშლა (DELETE)</button>' +
+                                '</div>';
+
+                            grid.appendChild(card);
+                        });
+
+                        grid.querySelectorAll('.btn-delete-emp').forEach(function (btn) {
+                            btn.addEventListener('click', function () {
+                                var id = btn.getAttribute('data-id');
+                                deleteEmployee(id);
+                            });
+                        });
+                    }
+
+                    // HTTP DELETE მეთოდი
+                    function deleteEmployee(id) {
+                        if (!confirm('ნამდვილად გსურთ ამ თანამშრომლის წაშლა?')) return;
+
+                        fetch('https://jsonplaceholder.typicode.com/users/' + id, {
+                            method: 'DELETE'
+                        })
+                            .then(function () {
+                                employeesList = employeesList.filter(function (u) { return String(u.id) !== String(id); });
+                                renderEmployees(employeesList);
+                                showEmployeeAlert('თანამშრომელი წაიშალა (HTTP DELETE მოთხოვნა გაიგზავნა წარმატებით)!', 'info');
+                            })
+                            .catch(function () {
+                                showEmployeeAlert('წაშლისას დაფიქსირდა შეცდომა.', 'error');
+                            });
+                    }
+
+                    // HTTP POST მეთოდი
+                    var addForm = document.getElementById('add-employee-form');
+                    var toggleAddBtn = document.getElementById('btn-toggle-add-form');
+                    var cancelAddBtn = document.getElementById('btn-cancel-add');
+
+                    if (toggleAddBtn && addForm) {
+                        toggleAddBtn.addEventListener('click', function () {
+                            var isHidden = addForm.style.display === 'none';
+                            addForm.style.display = isHidden ? 'block' : 'none';
+                            toggleAddBtn.textContent = isHidden ? '✕ ფორმის დახურვა' : '+ თანამშრომლის დამატება (POST)';
+                        });
+                    }
+
+                    if (cancelAddBtn && addForm) {
+                        cancelAddBtn.addEventListener('click', function () {
+                            addForm.style.display = 'none';
+                            if (toggleAddBtn) toggleAddBtn.textContent = '+ თანამშრომლის დამატება (POST)';
+                        });
+                    }
+
+                    if (addForm) {
+                        addForm.addEventListener('submit', function (e) {
+                            e.preventDefault();
+                            var submitBtn = document.getElementById('emp-submit-btn');
+                            if (submitBtn) submitBtn.disabled = true;
+
+                            var nameVal = document.getElementById('emp-name').value.trim();
+                            var emailVal = document.getElementById('emp-email').value.trim();
+                            var compVal = document.getElementById('emp-company').value.trim() || 'Tech Studio';
+                            var cityVal = document.getElementById('emp-city').value.trim() || 'თბილისი';
+
+                            var newEmployeeData = {
+                                name: nameVal,
+                                username: nameVal.toLowerCase().replace(/\s+/g, '_'),
+                                email: emailVal,
+                                company: { name: compVal },
+                                address: { city: cityVal }
+                            };
+
+                            fetch('https://jsonplaceholder.typicode.com/users', {
+                                method: 'POST',
+                                body: JSON.stringify(newEmployeeData),
+                                headers: {
+                                    'Content-type': 'application/json; charset=UTF-8',
+                                },
+                            })
+                                .then(function (response) {
+                                    return response.json();
+                                })
+                                .then(function (createdUser) {
+                                    createdUser.id = createdUser.id || Date.now();
+                                    employeesList.unshift(createdUser);
+                                    renderEmployees(employeesList);
+
+                                    addForm.reset();
+                                    addForm.style.display = 'none';
+                                    if (toggleAddBtn) toggleAddBtn.textContent = '+ თანამშრომლის დამატება (POST)';
+                                    showEmployeeAlert('ახალი თანამშრომელი დაემატა (HTTP POST მოთხოვნით)!', 'success');
+                                })
+                                .catch(function () {
+                                    showEmployeeAlert('დამატებისას დაფიქსირდა შეცდომა.', 'error');
+                                })
+                                .finally(function () {
+                                    if (submitBtn) submitBtn.disabled = false;
+                                });
+                        });
+                    }
+
+                    // Real-time ძებნა
+                    var searchInput = document.getElementById('employee-search');
+                    if (searchInput) {
+                        searchInput.addEventListener('input', function (e) {
+                            var q = e.target.value.toLowerCase().trim();
+                            var filtered = employeesList.filter(function (u) {
+                                var n = u.name && u.name.toLowerCase().includes(q);
+                                var em = u.email && u.email.toLowerCase().includes(q);
+                                var co = u.company && u.company.name && u.company.name.toLowerCase().includes(q);
+                                return n || em || co;
+                            });
+                            renderEmployees(filtered);
+                        });
+                    }
+
+                    // თანამშრომლების სიის ავტომატური წამოღება
+                    loadEmployees();
+
+                    document.addEventListener('click', function (e) {
+                        if (!mainNav.contains(e.target) && !burgerBtn.contains(e.target)) {
+                            closeMobileNav();
+                        }
+                    });
+
+                    document.addEventListener('keydown', function (e) {
+                        if (e.key === 'Escape') {
+                            closeMobileNav();
+                        }
+                    });
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPortfolio);
+            } else {
+                initPortfolio();
+            }
+        })();
+    </script>
+</body>
+
+</html>
