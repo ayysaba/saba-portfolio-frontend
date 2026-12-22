@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gemini AI ასისტენტი - საბა მჭედლიშვილის პორტფოლიო">
+    <title>✨ AI ასისტენტი | საბა მჭედლიშვილი</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="header-top">
+            <div class="header-titles">
+                <h1><a href="index.html" class="brand-link">საბა მჭედლიშვილი</a></h1>
+                <p class="subtitle"><strong>დამწყები ვებ-დეველოპერი (16 წლის) | Frontend ენთუზიასტი</strong></p>
+            </div>
+
+            <div class="header-controls">
+                <button id="theme-toggle" class="theme-toggle-btn" type="button"
+                    aria-label="თემის შეცვლა (Light / Dark)" title="თემის შეცვლა">
+                    <span class="theme-icon sun-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                    <span class="theme-icon moon-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <button class="burger-btn" id="burger-btn" type="button" aria-label="ნავიგაციის მენიუს გახსნა"
+                    aria-expanded="false" aria-controls="main-nav">
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <nav id="main-nav" aria-label="მთავარი ნავიგაცია">
+            <ul>
+                <li><a href="index.html">ჩემ შესახებ</a></li>
+                <li><a href="skills.html">უნარები</a></li>
+                <li><a href="projects.html">პროექტები</a></li>
+                <li><a href="goals.html">სასწავლო მიზნები</a></li>
+                <li><a href="users.html">მომხმარებლები (API)</a></li>
+                <li><a href="ai.html" class="active" aria-current="page">✨ AI ასისტენტი</a></li>
+                <li><a href="contact.html">კონტაქტი</a></li>
+                <li><a href="auth.html">ავტორიზაცია</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="ai-section">
+            <h2>✨ Gemini AI ასისტენტი</h2>
+            <p>
+                ჩაწერეთ ნებისმიერი თემა, პოზიცია ან კითხვა და Gemini დააგენერირებს პასუხს (JWT-ით დაცული API).
+            </p>
+
+            <div class="auth-card">
+                <form id="ai-generate-form" class="employees-controls">
+                    <input type="text" id="ai-prompt-input" placeholder="მაგ: Frontend Developer ან პორტფოლიოს პროექტი..." required>
+                    <button type="submit" id="ai-submit-btn" class="btn-primary-action">AI გენერაცია (Gemini)</button>
+                </form>
+                <div id="ai-result-box" class="employees-alert info" style="display: none; margin-top: 12px;"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <p>&copy; 2026 საბა მჭედლიშვილი. ყველა უფლება დაცულია.</p>
+        <p><small>პორტფოლიო შექმნილია სასწავლო მიზნებისთვის (HTML5, CSS3, Vanilla JS).</small></p>
+        <p><a href="#header">↑ გვერდის დასაწყისში დაბრუნება</a></p>
+    </footer>
+
+</body>
+
+</html>

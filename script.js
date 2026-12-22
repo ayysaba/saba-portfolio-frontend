@@ -633,6 +633,64 @@ document.addEventListener('DOMContentLoaded', function () {
             loadEmployees();
         }
 
+        // Gemini AI გენერაცია (users.html გვერდზე)
+        var aiForm = document.getElementById('ai-generate-form');
+        if (aiForm) {
+            aiForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var promptInput = document.getElementById('ai-prompt-input');
+                var submitBtn = document.getElementById('ai-submit-btn');
+                var resultBox = document.getElementById('ai-result-box');
+                var promptVal = promptInput ? promptInput.value.trim() : '';
+                if (!promptVal) return;
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'AI ამუშავებს...';
+                }
+                if (resultBox) {
+                    resultBox.style.display = 'none';
+                }
+
+                fetch(API_BASE_URL + '/ai/generate', {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ prompt: promptVal })
+                })
+                    .then(function (response) {
+                        if (response.status === 401) {
+                            clearAuthSession();
+                            showAuthRequiredState();
+                            throw new Error('ავტორიზაცია ამოიწურა');
+                        }
+                        return response.json().then(function (data) {
+                            if (!response.ok) throw new Error(data.error || 'გენერაცია ვერ მოხერხდა');
+                            return data;
+                        });
+                    })
+                    .then(function (data) {
+                        if (resultBox) {
+                            resultBox.className = 'employees-alert success';
+                            resultBox.textContent = data.text;
+                            resultBox.style.display = 'flex';
+                        }
+                    })
+                    .catch(function (err) {
+                        if (resultBox) {
+                            resultBox.className = 'employees-alert error';
+                            resultBox.textContent = err.message || 'შეცდომა AI გენერაციისას';
+                            resultBox.style.display = 'flex';
+                        }
+                    })
+                    .finally(function () {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'AI გენერაცია (Gemini)';
+                        }
+                    });
+            });
+        }
+
         // მენიუს გარეთ დაკლიკებისას დახურვა
         document.addEventListener('click', function (e) {
             if (!mainNav.contains(e.target) && !burgerBtn.contains(e.target)) {

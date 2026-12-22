@@ -66,6 +66,7 @@
                 <li><a href="projects.html">პროექტები</a></li>
                 <li><a href="goals.html">სასწავლო მიზნები</a></li>
                 <li><a href="users.html" class="active" aria-current="page">მომხმარებლები (API)</a></li>
+                <li><a href="ai.html">✨ AI ასისტენტი</a></li>
                 <li><a href="contact.html">კონტაქტი</a></li>
                 <li><a href="auth.html">ავტორიზაცია</a></li>
             </ul>
@@ -147,6 +148,17 @@
 
             <!-- მომხმარებელთა ბარათების ბადე -->
             <div id="employees-grid" class="employees-grid"></div>
+
+            <!-- Gemini AI ასისტენტი (JWT-ით დაცული) -->
+            <div class="auth-card" style="margin-top: 24px;">
+                <h3>✨ Gemini AI ასისტენტი</h3>
+                <p><small>შეიყვანეთ პოზიცია ან თემა და Gemini დააგენერირებს მოკლე პროფესიონალურ აღწერას:</small></p>
+                <form id="ai-generate-form" class="employees-controls" style="margin-top: 12px;">
+                    <input type="text" id="ai-prompt-input" placeholder="მაგ: Frontend Developer ან პორტფოლიოს პროექტი..." required>
+                    <button type="submit" id="ai-submit-btn" class="btn-primary-action">AI გენერაცია (Gemini)</button>
+                </form>
+                <div id="ai-result-box" class="employees-alert info" style="display: none; margin-top: 12px;"></div>
+            </div>
             </div>
         </section>
     </main>
