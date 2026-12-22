@@ -1159,19 +1159,24 @@
 </head>
 
 <body>
+    <canvas id="galaxy-bg" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"></canvas>
 
     <!-- საიტის მთავარი ჰედერი და ნავიგაცია -->
     <header id="header">
         <div class="header-top">
-            <div class="header-titles">
-                <h1><a href="index.html" class="brand-link">საბა მჭედლიშვილი</a></h1>
-                <p class="subtitle"><strong>დამწყები ვებ-დეველოპერი (16 წლის) | Frontend ენთუზიასტი</strong></p>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <img src="ai-avatar.jpg" alt="AI ავატარი" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-color); flex-shrink: 0;">
+                <div class="header-titles">
+                    <h1><a href="index.html" class="brand-link">საბა მჭედლიშვილი</a></h1>
+                    <p class="subtitle"><strong>დამწყები ვებ-დეველოპერი (16 წლის) | Frontend ენთუზიასტი</strong></p>
+                </div>
             </div>
 
-            <!-- ჰედერის მართვის ღილაკები: თემის გადამრთველი და ბურგერ მენიუ -->
+            <!-- ჰედერის მართვის ღილაკები: AI ასისტენტი, თემის გადამრთველი და ბურგერ მენიუ -->
             <div class="header-controls">
+                <a href="ai.html" class="btn-primary-action" style="text-decoration: none; padding: 8px 14px; font-size: 0.9rem;">AI ასისტენტი</a>
                 <!-- Light / Dark თემის გადასართველი ღილაკი -->
-                <button id="theme-toggle" class="theme-toggle-btn" type="button"
+                <button id="theme-toggle" class="theme-toggle-btn" type="button" onclick="window.__toggleTheme && window.__toggleTheme()"
                     aria-label="თემის შეცვლა (Light / Dark)" title="თემის შეცვლა">
                     <span class="theme-icon sun-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1228,10 +1233,10 @@
         <section id="about">
             <h2>ჩემ შესახებ</h2>
             <figure>
-                <img src="nle-choppa.jpg" alt="NLE Choppa - Top Shotta" width="200" height="200"
+                <img src="ai-avatar.jpg" alt="საბა მჭედლიშვილი — AI პორტფოლიო" width="200" height="200"
                     style="object-fit: cover;"
                     onerror="this.onerror=null; this.src='https://i.scdn.co/image/ab67616d0000b27365bc1bfbb95ff5264f788839';">
-                <figcaption>NLE Choppa - Top Shotta</figcaption>
+                <figcaption>საბა მჭედლიშვილი — AI პორტფოლიო</figcaption>
             </figure>
             <p>
                 გამარჯობა! მე ვარ საბა მჭედლიშვილი, 16 წლის. ახლახან დავიწყე პროგრამირების შესწავლა და ძალიან
@@ -1559,12 +1564,10 @@
 
                 applyTheme(getStoredTheme());
 
-                if (themeToggleBtn) {
-                    themeToggleBtn.addEventListener('click', function () {
-                        var isDark = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-theme');
-                        applyTheme(isDark ? 'light' : 'dark');
-                    });
-                }
+                window.__toggleTheme = function () {
+                    var isDark = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-theme');
+                    applyTheme(isDark ? 'light' : 'dark');
+                };
 
                 // 2. მობილური ბურგერ მენიუს მართვა
                 var burgerBtn = document.getElementById('burger-btn');
@@ -1933,6 +1936,56 @@
             } else {
                 initPortfolio();
             }
+
+            // მოძრავი გალაქტიკის ვარსკვლავების ფონი
+            (function initGalaxy() {
+                var canvas = document.getElementById('galaxy-bg');
+                if (!canvas) return;
+                var ctx = canvas.getContext('2d');
+                var stars = [];
+                var count = 90;
+
+                function resize() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+                resize();
+                window.addEventListener('resize', resize);
+
+                for (var i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 2 + 0.6,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        alpha: Math.random() * 0.6 + 0.3
+                    });
+                }
+
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    var isDark = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-theme');
+                    for (var i = 0; i < stars.length; i++) {
+                        var s = stars[i];
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        if (s.x < 0) s.x = canvas.width;
+                        if (s.x > canvas.width) s.x = 0;
+                        if (s.y < 0) s.y = canvas.height;
+                        if (s.y > canvas.height) s.y = 0;
+
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.fillStyle = isDark
+                            ? 'rgba(192, 132, 252, ' + s.alpha + ')'
+                            : 'rgba(124, 58, 237, ' + (s.alpha * 0.45) + ')';
+                        ctx.fill();
+                    }
+                    requestAnimationFrame(draw);
+                }
+                draw();
+            })();
         })();
     </script>
 </body>
